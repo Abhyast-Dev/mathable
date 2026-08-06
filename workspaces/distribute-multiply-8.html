@@ -211,16 +211,6 @@ footer{padding:36px 20px;text-align:center;color:var(--text-muted);font-size:.88
 <button class="action-btn" onclick="generatePDF(false)">Download Worksheet PDF</button>
 <button class="action-btn secondary-btn" onclick="generatePDF(true)">Download Answer Key PDF</button>
 </div>
-<div
-  id="pdf-canvas"
-  style="
-    position: fixed;
-    left: -10000px;
-    top: 0;
-    width: 794px;
-    background: #ffffff;
-  "
-></div>
 </section>
 
 <section id="panel-real" class="tab-content">
@@ -301,6 +291,11 @@ function generateTable(){let h='<table class="smart-table"><tr><th>Expression</t
 function loadRealCase(){const cases=[["Notebook Shop","A shopkeeper sells 14 notebooks at ₹25 each.","14 × 25 = 14 × (20 + 5) = 280 + 70 = ₹350"],["School Trip","28 students buy ₹15 tickets.","28 × 15 = (30 − 2) × 15 = 450 − 30 = ₹420"],["Garden Area","A garden is 6 m wide and split into lengths 10 m and 4 m.","6 × (10 + 4) = 60 + 24 = 84 m²"],["Snack Packs","9 students each get 12 biscuits.","9 × 12 = 9 × (10 + 2) = 90 + 18 = 108 biscuits"]];let c=cases[Math.floor(Math.random()*cases.length)];document.getElementById('realCase').innerHTML=`<h4>${c[0]}</h4><p>${c[1]}</p><div class="feedback-box">✅ ${c[2]}</div>`;}
 function randomWorksheetItem(){let type=Math.floor(Math.random()*5),a=Math.floor(Math.random()*10)+2,b=(Math.floor(Math.random()*8)+1)*10,c=Math.floor(Math.random()*9)+1;if(type===0)return{q:`Calculate ${a} × (${b} + ${c}) using distributivity.`,a:`${a*(b+c)}`,s:`${a}×${b} + ${a}×${c} = ${a*b} + ${a*c} = ${a*(b+c)}`};if(type===1){let n=b-c;return{q:`Calculate ${a} × ${n} by writing ${n} as ${b} − ${c}.`,a:`${a*n}`,s:`${a}×(${b}−${c}) = ${a*b}−${a*c} = ${a*n}`};}if(type===2)return{q:`Fill in the blank: ${a} × (${b} + ${c}) = ${a}×${b} + ${a}×____`,a:`${c}`,s:`The outside number multiplies both ${b} and ${c}.`};if(type===3)return{q:`Use reverse distributivity: ${a}×${b} + ${a}×${c} = ${a} × ____`,a:`${b+c}`,s:`Common factor ${a}; add ${b}+${c}=${b+c}.`};return{q:`Which is equivalent to ${a} × (${b} + ${c})? A: ${a}×${b}+${a}×${c}, B: ${a}×${b}+${c}`,a:`A`,s:`The multiplier ${a} must multiply both terms.`};}
 async function generatePDF(showAnswers) {
+  if (typeof html2pdf === "undefined") {
+    alert("The PDF library did not load. Please check your internet connection and reload the page.");
+    return;
+  }
+
   const quantity = Math.min(
     50,
     Math.max(5, parseInt(document.getElementById("pdf-qty").value, 10) || 12)
@@ -322,8 +317,8 @@ async function generatePDF(showAnswers) {
         border-bottom: 3px solid #4bc2c4;
       ">
         ${showAnswers
-          ? "Class VI: Distributive Property Answer Key"
-          : "Class VI: Distributive Property Worksheet"}
+          ? "Class VIII: Distributive Property Answer Key"
+          : "Class VIII: Distributive Property Worksheet"}
       </h1>
 
       <p style="color:#5e6282">
@@ -404,8 +399,8 @@ async function generatePDF(showAnswers) {
     const options = {
       margin: 10,
       filename: showAnswers
-        ? "class6-distributive-property-answer-key.pdf"
-        : "class6-distributive-property-worksheet.pdf",
+        ? "class8-distributive-property-answer-key.pdf"
+        : "class8-distributive-property-worksheet.pdf",
       image: {
         type: "jpeg",
         quality: 0.98
