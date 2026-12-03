@@ -63,7 +63,7 @@ footer{padding:36px 20px;text-align:center;color:var(--text-muted);font-size:.88
   <header>
     <div class="logo-wrap">
       <img src="../assets/Logo.png" alt="Mathable Logo" style="height: 42px;" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='grid';">
-      x
+      <div id="fallbackLogo" style="display:none;place-items:center;width:42px;height:42px;border-radius:8px;background:#FDE32D;color:#272B6A;font-weight:700">A</div>
       <h1>Mathable Smart Lab</h1>
     </div>
     <nav><a href="../index.html">← Back to Dashboard</a></nav>
@@ -268,7 +268,7 @@ function loadRealCase(){let cases=[['Sunflower Spirals','Fibonacci-like spirals 
 function randomItem(){let t=Math.floor(Math.random()*5);if(t===0)return{q:'Find next two: 5, 8, 13, 21, ...',a:'34, 55',s:'Add previous two terms.'};if(t===1)return{q:'Find next two: 4, 9, 14, 19, ...',a:'24, 29',s:'Add 5 each time.'};if(t===2)return{q:'Find next two: 3, 6, 12, 24, ...',a:'48, 96',s:'Multiply by 2 each time.'};if(t===3)return{q:'What is the 7th square number?',a:'49',s:'7² = 49.'};return{q:'What is the 6th triangular number?',a:'21',s:'1+2+3+4+5+6 = 21.'};}
 function generatePDF(keys){let qty=Math.min(50,Math.max(5,parseInt(document.getElementById('pdf-qty').value)||12)),canvas=document.getElementById('pdf-canvas'),h=`<div style="font-family:Poppins,Arial;padding:30px;color:#272b6a"><h1>Class VII: Number Play Worksheet</h1><p><strong>Name:</strong> ____________________ <strong>Date:</strong> __________</p><ol>`;for(let i=0;i<qty;i++){let it=randomItem();h+=`<li style="margin-bottom:28px"><strong>Question:</strong> ${it.q}<br><br>${keys?'<strong>Answer:</strong> '+it.a+'<br><strong>Solution:</strong> '+it.s:'_____________________________'}</li>`;}h+='</ol></div>';canvas.innerHTML=h;html2pdf().from(canvas).set({margin:15,filename:keys?'number-play-answer-key.pdf':'number-play-worksheet.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).save();}
 </script>
-<script src="../assets/worksheet-engine.js"></script>
+<script src="../assets/worksheet-engine.js?v=20261203-2"></script>
 <script>MathableWorksheet.init({slug:"number-play-7",title:"Class VII: Number Play",inputId:"pdf-qty",source:i=>randomItem()});</script>
 </body>
 </html>

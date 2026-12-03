@@ -195,7 +195,7 @@ function checkRule(choice){let ok=choice===currentRule.a,box=document.getElement
 function loadRealLifeLab(){document.getElementById('realCase').innerHTML=realCases[realIdx%realCases.length];realIdx++}
 function generateWorksheetPdf(key){let qty=Math.min(50,Math.max(5,parseInt(document.getElementById('pdf-quantity-input').value)||12));let html=`<div style="font-family:Poppins,Arial,sans-serif;padding:30px;color:#272b6a"><h1>Geometric Twins Worksheet</h1><p>Name: __________________ Date: __________________</p><ol>`;for(let i=0;i<qty;i++){let q=pool[i%pool.length];html+=`<li style="margin-bottom:24px"><b>${q.q}</b>${key?`<p><b>Answer:</b> ${q.a}<br><b>Reason:</b> ${q.steps}</p>`:'<div style="height:44px;border-bottom:1px dashed #aaa"></div>'}</li>`}html+='</ol></div>';let el=document.getElementById('pdf-printing-canvas');el.innerHTML=html;html2pdf().from(el).set({margin:12,filename:key?'Geometric-Twins-Answer-Key.pdf':'Geometric-Twins-Worksheet.pdf',html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).save()}
 </script>
-<script src="../assets/worksheet-engine.js"></script>
+<script src="../assets/worksheet-engine.js?v=20261203-2"></script>
 <script>MathableWorksheet.init({slug:"geometric-twins-7",title:"Geometric Twins",inputId:"pdf-quantity-input",source:i=>pool[i%pool.length]});</script>
 </body>
 </html>

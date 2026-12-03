@@ -105,7 +105,7 @@ function checkPlaceValue(){let ok=norm(document.getElementById('place-answer').v
 function generatePDF(key){let qty=Math.min(40,Math.max(5,parseInt(document.getElementById('qty').value)||10));let html=`<div style="font-family:Poppins,sans-serif;padding:30px;color:#272b6a"><h1>Class VI: Number Play Worksheet</h1><p>Name: __________ Date: __________</p><ol>`;for(let i=0;i<qty;i++){let q=questions[i%questions.length];html+=`<li style="margin-bottom:24px"><b>${q.q}</b>${key?`<p><b>Answer:</b> ${q.a}<br><b>Hint:</b> ${q.h}</p>`:'<div style="height:45px;border-bottom:1px dashed #aaa"></div>'}</li>`}html+='</ol></div>';let el=document.getElementById('pdf-canvas');el.innerHTML=html;html2pdf().from(el).set({margin:12,filename:key?'Number-Play-Answer-Key.pdf':'Number-Play-Worksheet.pdf',html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).save()}
 window.onload=()=>{save();renderQuestion();shuffleBars();newDigitPuzzle();newCloser();newNeighbour();newPlace()}
 </script>
-<script src="../assets/worksheet-engine.js"></script>
+<script src="../assets/worksheet-engine.js?v=20261203-2"></script>
 <script>MathableWorksheet.init({slug:"number-play-6",title:"Class VI: Number Play",inputId:"qty",source:i=>questions[i%questions.length]});</script>
 </body>
 </html>

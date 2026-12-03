@@ -58,7 +58,7 @@ function worksheetItem(){let t=Math.floor(Math.random()*8);if(t===0)return{q:'Dr
 function generatePDF(keys){let qty=Math.min(30,Math.max(5,parseInt(document.getElementById('pdf-qty').value)||12)),canvas=document.getElementById('pdf-canvas'),h=`<div style="font-family:Poppins,Arial;padding:30px;color:#272b6a"><h1>Class VI: Playing with Constructions Worksheet</h1><p><strong>Name:</strong> ____________________ <strong>Date:</strong> __________</p><ol>`;for(let i=0;i<qty;i++){let it=worksheetItem();h+=`<li style="margin-bottom:24px"><strong>Question:</strong> ${it.q}<br><br>${keys?'<strong>Answer:</strong> '+it.a+'<br><strong>Solution:</strong> '+it.s:'__________________________________________<br><br>__________________________________________'}</li>`;}h+='</ol></div>';canvas.innerHTML=h;canvas.classList.remove('hidden');html2pdf().from(canvas).set({margin:15,filename:keys?'playing-constructions-answer-key.pdf':'playing-constructions-worksheet.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).save().then(()=>canvas.classList.add('hidden'));}
 drawCircleLab();drawRectLab();drawXY();newQuiz();
 </script>
-<script src="../assets/worksheet-engine.js"></script>
+<script src="../assets/worksheet-engine.js?v=20261203-2"></script>
 <script>MathableWorksheet.init({slug:"playing-constructions-6",title:"Class VI: Playing with Constructions",inputId:"pdf-qty",source:i=>worksheetItem()});</script>
 </body>
 </html>

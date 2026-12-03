@@ -251,7 +251,7 @@ function loadRealCase(){let cases=[['Stair Dots','A staircase pattern grows by a
 function randomItem(){let t=Math.floor(Math.random()*5);if(t===0)return{q:'Find the next triangle number after 15.',a:'21',s:'Differences are +2,+3,+4,+5, so add +6.'};if(t===1)return{q:'Find the next square number after 25.',a:'36',s:'25=5², next is 6²=36.'};if(t===2)return{q:'Find next two: 5, 9, 13, 17...',a:'21, 25',s:'Add 4 each time.'};if(t===3)return{q:'What is the 7th square number?',a:'49',s:'7²=49.'};return{q:'What is the 6th triangle number?',a:'21',s:'1+2+3+4+5+6=21.'};}
 function generatePDF(keys){let qty=Math.min(50,Math.max(5,parseInt(document.getElementById('pdf-qty').value)||12)),canvas=document.getElementById('pdf-canvas'),h=`<div style="font-family:Poppins,Arial;padding:30px;color:#272b6a"><h1>Class VI: Patterns in Mathematics Worksheet</h1><p><strong>Name:</strong> ____________________ <strong>Date:</strong> __________</p><ol>`;for(let i=0;i<qty;i++){let it=randomItem();h+=`<li style="margin-bottom:28px"><strong>Question:</strong> ${it.q}<br><br>${keys?'<strong>Answer:</strong> '+it.a+'<br><strong>Solution:</strong> '+it.s:'_____________________________'}</li>`;}h+='</ol></div>';canvas.innerHTML=h;html2pdf().from(canvas).set({margin:15,filename:keys?'patterns-mathematics-answer-key.pdf':'patterns-mathematics-worksheet.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).save();}
 </script>
-<script src="../assets/worksheet-engine.js"></script>
+<script src="../assets/worksheet-engine.js?v=20261203-2"></script>
 <script>MathableWorksheet.init({slug:"patterns-math-6",title:"Class VI: Patterns in Mathematics",inputId:"pdf-qty",source:i=>randomItem()});</script>
 </body>
 </html>
