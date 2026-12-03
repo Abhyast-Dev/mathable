@@ -195,7 +195,19 @@ function drawParallelogram(){let A=+document.getElementById('paraAngle').value,s
 function newRule(){currentRule=ruleItems[Math.floor(Math.random()*ruleItems.length)];document.getElementById('ruleQuestion').textContent=currentRule.q;document.getElementById('ruleFeedback').classList.add('hidden')}
 function checkRule(choice){let ok=choice===currentRule.a,box=document.getElementById('ruleFeedback');box.innerHTML=ok?'🎉 Correct!':'Try again. Best answer: '+currentRule.a+'.';box.classList.remove('hidden');if(ok){score+=10;streak++}else streak=0;updateScore();}
 function loadRealLifeLab(){document.getElementById('realCase').innerHTML=realCases[realIdx%realCases.length];realIdx++}
-function generateWorksheetPdf(key){let qty=Math.min(50,Math.max(5,parseInt(document.getElementById('pdf-quantity-input').value)||12));let html=`<div style="font-family:Poppins,Arial,sans-serif;padding:30px;color:#272b6a"><h1>Quadrilaterals Worksheet</h1><p>Name: __________________ Date: __________________</p><ol>`;for(let i=0;i<qty;i++){let q=pool[i%pool.length];html+=`<li style="margin-bottom:24px"><b>${q.q}</b>${key?`<p><b>Answer:</b> ${q.a}<br><b>Reason:</b> ${q.steps}</p>`:'<div style="height:44px;border-bottom:1px dashed #aaa"></div>'}</li>`}html+='</ol></div>';let el=document.getElementById('pdf-printing-canvas');el.innerHTML=html;html2pdf().from(el).set({margin:12,filename:key?'Quadrilaterals-Answer-Key.pdf':'Quadrilaterals-Worksheet.pdf',html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).save()}
+async function generateWorksheetPdf(key){let qty=Math.min(50,Math.max(5,parseInt(document.getElementById('pdf-quantity-input').value)||12));let html=`<div style="font-family:Poppins,Arial,sans-serif;padding:30px;color:#272b6a"><h1>Quadrilaterals Worksheet</h1><p>Name: __________________ Date: __________________</p><ol>`;for(let i=0;i<qty;i++){let q=pool[i%pool.length];html+=`<li style="margin-bottom:24px"><b>${q.q}</b>${key?`<p><b>Answer:</b> ${q.a}<br><b>Reason:</b> ${q.steps}</p>`:'<div style="height:44px;border-bottom:1px dashed #aaa"></div>'}</li>`}html+='</ol></div>';let el=document.getElementById('pdf-printing-canvas');el.innerHTML=html;
+const previousDisplay=el.style.display;
+el.style.display='block';
+try {
+    await html2pdf().from(el).set({margin:12,filename:key?'Quadrilaterals-Answer-Key.pdf':'Quadrilaterals-Worksheet.pdf',html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).save();
+} catch(error) {
+    console.error('Worksheet PDF generation failed:',error);
+    alert('Unable to generate the PDF. Please try again.');
+} finally {
+    el.style.display=previousDisplay;
+    el.innerHTML='';
+}
+}
 </script>
 </body>
 </html>
